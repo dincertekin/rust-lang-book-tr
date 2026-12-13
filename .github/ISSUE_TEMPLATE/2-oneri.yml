@@ -1,0 +1,32 @@
+name: Öneri veya soru
+description: Terim önerisi, çeviriyle ilgili bir fikir ya da merak ettiğin bir şey
+labels: ["öneri"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Çeviride kullandığımız terimlerin listesi
+        [glossary.md](https://github.com/dincertekin/rust-lang-book-tr/blob/main/glossary.md)
+        dosyasında. Bir terim için daha iyi bir karşılık önermek istiyorsan,
+        önce oraya bir göz atabilirsin.
+  - type: dropdown
+    id: tur
+    attributes:
+      label: Konu
+      options:
+        - Terim önerisi
+        - Çeviri üslubu
+        - Site veya kitap için bir fikir
+        - Soru
+        - Diğer
+    validations:
+      required: true
+  - type: textarea
+    id: aciklama
+    attributes:
+      label: Açıklama
+      description: |
+        Terim önerisiyse: İngilizce terim, şu anki karşılığı ve önerdiğin
+        karşılık. Neden daha iyi olduğunu da yazarsan harika olur.
+    validations:
+      required: true

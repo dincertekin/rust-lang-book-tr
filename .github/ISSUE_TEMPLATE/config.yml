@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Kitabın İngilizce orijinalindeki hatalar
+    url: https://github.com/rust-lang/book/issues
+    about: Kod örneklerindeki veya İngilizce metindeki hataları orijinal kitabın reposuna bildir.
+  - name: Kitabı oku
+    url: https://dincertekin.com/rust-lang-book/
+    about: Rust Programlama Dili, Türkçe çeviri.

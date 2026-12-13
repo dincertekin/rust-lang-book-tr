@@ -1,0 +1,46 @@
+name: Hata bildir
+description: Yanlış çeviri, yazım hatası, anlaşılmayan bir cümle ya da sitede bir sorun
+title: "[Hata] "
+labels: ["çeviri hatası"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Bildirdiğin için teşekkürler! Hatayı bulup düzeltebilmemiz için
+        aşağıdaki alanları doldurman yeterli.
+
+        Hata kitabın **İngilizce orijinalinde** de varsa (örneğin bir kod
+        örneği yanlışsa), bunu [rust-lang/book](https://github.com/rust-lang/book/issues)
+        reposuna bildirmen daha iyi olur.
+  - type: dropdown
+    id: tur
+    attributes:
+      label: Ne tür bir sorun?
+      options:
+        - Yanlış veya eksik çeviri
+        - Yazım veya dil bilgisi hatası
+        - Anlaşılması zor bir cümle
+        - Kırık link veya sitede görünüm sorunu
+        - Diğer
+    validations:
+      required: true
+  - type: input
+    id: sayfa
+    attributes:
+      label: Sayfa
+      description: Sorunun olduğu sayfanın adresi.
+      placeholder: https://dincertekin.com/rust-lang-book/ch01-01-installation
+    validations:
+      required: true
+  - type: textarea
+    id: metin
+    attributes:
+      label: Hatalı metin
+      description: Sorunlu cümleyi veya bölümü buraya kopyala.
+    validations:
+      required: true
+  - type: textarea
+    id: oneri
+    attributes:
+      label: Önerin
+      description: Nasıl olması gerektiğini düşünüyorsun? Emin değilsen boş bırakabilirsin.

@@ -3,6 +3,12 @@ name: Deploy
 on:
   push:
     branches: [main]
+    # Siteyi etkilemeyen dosyalar değişince yeniden yayınlama.
+    paths-ignore:
+      - "README.md"
+      - "CLAUDE.md"
+      - "glossary.md"
+      - ".github/ISSUE_TEMPLATE/**"
   workflow_dispatch:
 
 # Aynı anda tek bir yayın çalışsın; yenisi gelince eskisini iptal et.

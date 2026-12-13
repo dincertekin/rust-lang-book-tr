@@ -1,0 +1,36 @@
+name: Bölüm çevirmek istiyorum
+description: Bir bölümün çevirisini üstlenmek için
+title: "[Bölüm çevirisi] "
+labels: ["bölüm çevirisi"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Katkın için teşekkürler! Aynı bölüm üzerinde iki kişinin çalışmaması
+        için çevirmeye başlamadan önce bu issue'yu açıyoruz.
+
+        Başlamadan önce README'deki **Katkıda Bulunma** bölümünü,
+        [CLAUDE.md](https://github.com/dincertekin/rust-lang-book-tr/blob/main/CLAUDE.md)
+        dosyasındaki çeviri kurallarını ve
+        [glossary.md](https://github.com/dincertekin/rust-lang-book-tr/blob/main/glossary.md)
+        dosyasındaki terimleri okumanı rica ederiz.
+  - type: input
+    id: bolum
+    attributes:
+      label: Bölüm
+      description: Çevirmek istediğin bölüm ve dosya adı.
+      placeholder: "2. Bölüm: Tahmin Oyunu (src/ch02-00-guessing-game-tutorial.md)"
+    validations:
+      required: true
+  - type: textarea
+    id: not
+    attributes:
+      label: Eklemek istediğin bir şey var mı?
+      description: Ne zamana kadar bitirmeyi düşündüğün, aklına takılanlar vb.
+  - type: checkboxes
+    id: kurallar
+    attributes:
+      label: Onay
+      options:
+        - label: Çeviri kurallarını ve terim sözlüğünü okudum.
+          required: true
