@@ -1,13 +1,14 @@
-# The Rust Programming Language
+# Rust Programlama Dili
 
+[Bu Çeviri Hakkında](ceviri-hakkinda.md)
 [The Rust Programming Language](title-page.md)
 [Foreword](foreword.md)
 [Introduction](ch00-00-introduction.md)
 
-- [Getting Started](ch01-00-getting-started.md)
-  - [Installation](ch01-01-installation.md)
-  - [Hello, World!](ch01-02-hello-world.md)
-  - [Hello, Cargo!](ch01-03-hello-cargo.md)
+- [Başlarken](ch01-00-getting-started.md)
+  - [Kurulum](ch01-01-installation.md)
+  - [Merhaba, Dünya!](ch01-02-hello-world.md)
+  - [Merhaba, Cargo!](ch01-03-hello-cargo.md)
 
 - [Programming a Guessing Game](ch02-00-guessing-game-tutorial.md)
 

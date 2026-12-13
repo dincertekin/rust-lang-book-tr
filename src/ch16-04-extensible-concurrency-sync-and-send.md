@@ -98,4 +98,4 @@ other languages. Concurrent programming is no longer a concept to be afraid of:
 Go forth and make your programs concurrent, fearlessly!
 
 [shared-access]: ch16-03-shared-state.html#shared-access-to-mutext
-[nomicon]: ../nomicon/index.html
+[nomicon]: https://doc.rust-lang.org/stable/nomicon/index.html

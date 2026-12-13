@@ -1,0 +1,76 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Aynı anda tek bir yayın çalışsın; yenisi gelince eskisini iptal et.
+concurrency:
+  group: deploy
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  # Upstream CI (rust-lang/book .github/workflows/main.yml) ile aynı sürümler.
+  MDBOOK_VERSION: 0.5.1
+  RUST_VERSION: "1.99"
+
+jobs:
+  deploy:
+    name: Build and deploy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust
+        run: |
+          rustup self update
+          rustup set profile minimal
+          rustup toolchain install ${RUST_VERSION}
+          rustup default ${RUST_VERSION}
+
+      - name: Install mdbook
+        run: |
+          mkdir bin
+          curl -sSL https://github.com/rust-lang/mdBook/releases/download/v${MDBOOK_VERSION}/mdbook-v${MDBOOK_VERSION}-x86_64-unknown-linux-gnu.tar.gz | tar -xz --directory=bin
+          echo "$(pwd)/bin" >> "${GITHUB_PATH}"
+
+      - name: Cache mdbook-trpl build
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            packages/mdbook-trpl/target
+          key: mdbook-trpl-${{ runner.os }}-${{ env.RUST_VERSION }}-${{ hashFiles('packages/mdbook-trpl/Cargo.lock', 'packages/mdbook-trpl/src/**') }}
+
+      # mdbook-trpl crates.io'da yok; book.toml önişlemcileri onu
+      # `cargo run --manifest-path packages/mdbook-trpl/...` ile çalıştırır.
+      # Burada önceden derleyerek olası hataları ayrı bir adımda görüyoruz.
+      - name: Build mdbook-trpl
+        run: cargo build --locked --manifest-path packages/mdbook-trpl/Cargo.toml --bins
+
+      - name: Report versions
+        run: |
+          rustc -V
+          mdbook --version
+
+      - name: Build book
+        run: mdbook build # çıktı: dist/rust-lang-book/
+
+      # Kırık iç link/anchor varsa yayınlamadan dur.
+      - name: Check links
+        run: python3 scripts/check-links.py
+
+      - name: Add SEO tags and sitemap
+        run: python3 scripts/seo.py
+
+      - name: Deploy to Cloudflare Workers
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy

@@ -59,7 +59,7 @@ described.
 - **`where`**: Denote clauses that constrain a type.
 - **`while`**: Loop conditionally based on the result of an expression.
 
-[union]: ../reference/items/unions.html
+[union]: https://doc.rust-lang.org/stable/reference/items/unions.html
 
 ### Keywords Reserved for Future Use
 

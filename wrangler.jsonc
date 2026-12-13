@@ -1,0 +1,27 @@
+// Cloudflare Workers (static assets) yapılandırması.
+// Belgeler: https://developers.cloudflare.com/workers/static-assets/
+{
+  "$schema": "https://unpkg.com/wrangler@4/config-schema.json",
+  "name": "rust-lang-book",
+  "compatibility_date": "2026-12-13",
+
+  // Sadece statik dosya sunan Worker: "main" betiği yok.
+  "assets": {
+    // mdbook çıktısı dist/rust-lang-book/ altında. Route isteğin yolunu
+    // değiştirmediği için /rust-lang-book/x isteği dist/rust-lang-book/x'e eşlenir.
+    "directory": "./dist",
+    // /rust-lang-book -> 307 -> /rust-lang-book/ (klasör index.html'leri için).
+    "html_handling": "auto-trailing-slash",
+    // Bulunamayan yollar için en yakın 404.html (dist/rust-lang-book/404.html),
+    // 404 durum koduyla döner.
+    "not_found_handling": "404-page"
+  },
+
+  // Ana site (dincertekin.com) ayrı projede; bu Worker sadece bu yolu alır.
+  "routes": [
+    { "pattern": "dincertekin.com/rust-lang-book*", "zone_name": "dincertekin.com" }
+  ],
+
+  // workers.dev adresinde ayrıca yayınlanmasın.
+  "workers_dev": false
+}

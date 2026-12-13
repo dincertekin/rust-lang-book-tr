@@ -2,13 +2,17 @@
 # in `nostarch/book.toml`!
 
 [book]
-title = "The Rust Programming Language"
+title = "Rust Programlama Dili"
+language = "tr"
+description = "Rust programlama dilinin resmî kitabı The Rust Programming Language'ın Türkçe çevirisi. Rust'ı sıfırdan, Türkçe kaynakla öğrenin."
 authors = ["Steve Klabnik", "Carol Nichols", "Chris Krycho", "Contributions from the Rust Community"]
 
 [output.html]
 additional-css = ["ferris.css", "theme/2018-edition.css", "theme/semantic-notes.css", "theme/listing.css"]
 additional-js = ["ferris.js"]
-git-repository-url = "https://github.com/rust-lang/book"
+git-repository-url = "https://github.com/dincertekin/rust-lang-book-tr"
+# Türkçe çeviri https://dincertekin.com/rust-lang-book/ alt yolunda yayınlanıyor.
+site-url = "/rust-lang-book/"
 
 [output.html.search]
 use-boolean-and = true
@@ -49,4 +53,6 @@ output-mode = "default"
 edition = "2024"
 
 [build]
+# Cloudflare Worker, isteğin tam yolunu (/rust-lang-book/...) dist/ altında arar.
+build-dir = "dist/rust-lang-book"
 extra-watch-dirs = ["packages/mdbook-trpl"]
