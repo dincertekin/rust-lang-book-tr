@@ -6,6 +6,9 @@
 2. Sayfalara canonical, sayfaya özel description, Open Graph/Twitter ve
    İngilizce orijinale hreflang etiketleri ekler; ana sayfaya JSON-LD ekler.
 3. sitemap.xml üretir. 404 sayfası indekslenmez.
+4. Kenar çubuğunda aktif sayfanın işaretlenmesini düzeltir: Cloudflare
+   `x.html` adresini `x`'e yönlendirdiği için mdbook'un birebir URL
+   karşılaştırması hiç eşleşmiyordu.
 
 Kullanım:  mdbook build && python3 scripts/postprocess.py
 """
@@ -23,10 +26,30 @@ SITE = "https://dincertekin.com/rust-lang-book/"
 UPSTREAM = "https://doc.rust-lang.org/stable/book/"
 SITE_NAME = "Rust Programlama Dili"
 HOME_TITLE = "Rust Programlama Dili: Türkçe Rust Kitabı"
+MARKER = "<!-- scripts/postprocess.py -->"
 SKIP = {"print.html", "toc.html"}
 
 
 LOCAL_HTML = re.compile(r'href="([A-Za-z0-9_.-]+\.html)(#[^"]*)?"')
+
+
+TOC_OLD = "if (link.href === current_page"
+TOC_NEW = ("if (link.href.replace(/\\.html$/, '') === "
+           "current_page.replace(/\\.html$/, '')")
+
+
+def patch_toc_js():
+    """Kenar çubuğu aktif sayfa karşılaştırmasında `.html`'i yok say."""
+    files = list(OUT.glob("toc-*.js"))
+    if len(files) != 1:
+        sys.exit(f"toc-*.js bulunamadı ya da birden fazla: {files}")
+    js = files[0].read_text(encoding="utf-8")
+    if TOC_NEW in js:
+        return
+    if js.count(TOC_OLD) != 1:
+        sys.exit(f"{files[0].name}: beklenen kod yok; mdbook sürümü değişmiş "
+                 "olabilir, patch_toc_js()'i güncelleyin.")
+    files[0].write_text(js.replace(TOC_OLD, TOC_NEW), encoding="utf-8")
 
 
 def link_untranslated(doc, built):
@@ -107,6 +130,7 @@ def main():
     if not OUT.is_dir():
         sys.exit(f"{OUT} yok; önce `mdbook build` çalıştırın.")
 
+    patch_toc_js()
     built = {f.name for f in OUT.glob("*.html")}
     home = first_chapter().removesuffix(".md") + ".html"
     default_desc = book_description()
@@ -180,7 +204,8 @@ def main():
             if url not in sitemap:
                 sitemap.append(url)
 
-        doc = doc.replace("</head>", "\n".join(head) + "\n</head>", 1)
+        if MARKER not in doc:  # ikinci çalıştırmada etiketleri tekrar ekleme
+            doc = doc.replace("</head>", "\n".join([MARKER] + head) + "\n</head>", 1)
         f.write_text(doc, encoding="utf-8")
 
     xml = ['<?xml version="1.0" encoding="UTF-8"?>',
