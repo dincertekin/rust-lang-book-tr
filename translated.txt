@@ -3,3 +3,7 @@
 # açar (canonical + sitemap). Listede olmayanlar "noindex" alır.
 ceviri-hakkinda.md
 404.md
+ch01-00-getting-started.md
+ch01-01-installation.md
+ch01-02-hello-world.md
+ch01-03-hello-cargo.md

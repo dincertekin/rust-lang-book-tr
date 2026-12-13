@@ -1,126 +1,147 @@
-## Installation
+<!-- Old headings. Do not remove or links may break. -->
+<a id="installation"></a>
 
-The first step is to install Rust. We’ll download Rust through `rustup`, a
-command line tool for managing Rust versions and associated tools. You’ll need
-an internet connection for the download.
+## Kurulum
 
-> Note: If you prefer not to use `rustup` for some reason, please see the
-> [Other Rust Installation Methods page][otherinstall] for more options.
+İlk adım Rust'ı kurmak. Rust'ı, Rust sürümlerini ve ilgili araçları yönetmeye
+yarayan `rustup` adlı komut satırı aracıyla indireceğiz. İndirme için internet
+bağlantısına ihtiyacınız olacak.
 
-The following steps install the latest stable version of the Rust compiler.
-Rust’s stability guarantees ensure that all the examples in the book that
-compile will continue to compile with newer Rust versions. The output might
-differ slightly between versions because Rust often improves error messages and
-warnings. In other words, any newer, stable version of Rust you install using
-these steps should work as expected with the content of this book.
+> Not: Herhangi bir nedenle `rustup` kullanmak istemiyorsanız, diğer
+> seçenekler için [Diğer Rust Kurulum Yöntemleri sayfasına][otherinstall]
+> bakabilirsiniz.
 
-> ### Command Line Notation
+Aşağıdaki adımlar Rust derleyicisinin en son kararlı (stable) sürümünü kurar.
+Rust'ın kararlılık güvenceleri sayesinde, kitaptaki derlenen tüm örnekler daha
+yeni Rust sürümleriyle de derlenmeye devam eder. Rust hata ve uyarı mesajlarını
+sık sık iyileştirdiği için çıktılar sürümden sürüme biraz farklı olabilir. Kısacası
+bu adımlarla kuracağınız daha yeni her kararlı Rust sürümü, bu kitabın
+içeriğiyle beklendiği gibi çalışacaktır.
+
+> <a id="command-line-notation"></a>
 >
-> In this chapter and throughout the book, we’ll show some commands used in the
-> terminal. Lines that you should enter in a terminal all start with `$`. You
-> don’t need to type the `$` character; it’s the command line prompt shown to
-> indicate the start of each command. Lines that don’t start with `$` typically
-> show the output of the previous command. Additionally, PowerShell-specific
-> examples will use `>` rather than `$`.
+> ### Komut Satırı Gösterimi
+>
+> Bu bölümde ve kitabın geri kalanında terminalde kullanılan bazı komutlar
+> göstereceğiz. Terminale yazmanız gereken satırların hepsi `$` ile başlar. `$`
+> karakterini yazmanız gerekmez; bu, her komutun başlangıcını göstermek için
+> kullanılan komut satırı istemidir. `$` ile başlamayan satırlar genellikle bir
+> önceki komutun çıktısını gösterir. Ayrıca PowerShell'e özgü örneklerde `$`
+> yerine `>` kullanılır.
 
-### Installing `rustup` on Linux or macOS
+<!-- Old headings. Do not remove or links may break. -->
+<a id="installing-rustup-on-linux-or-macos"></a>
 
-If you’re using Linux or macOS, open a terminal and enter the following command:
+### Linux veya macOS'ta `rustup` Kurulumu
+
+Linux veya macOS kullanıyorsanız bir terminal açın ve şu komutu girin:
 
 ```console
 $ curl --proto '=https' --tlsv1.2 https://sh.rustup.rs -sSf | sh
 ```
 
-The command downloads a script and starts the installation of the `rustup`
-tool, which installs the latest stable version of Rust. You might be prompted
-for your password. If the install is successful, the following line will appear:
+Bu komut bir betik indirir ve Rust'ın en son kararlı sürümünü kuran `rustup`
+aracının kurulumunu başlatır. Sizden parolanız istenebilir. Kurulum başarılı
+olursa şu satır görünür:
 
 ```text
 Rust is installed now. Great!
 ```
 
-You will also need a _linker_, which is a program that Rust uses to join its
-compiled outputs into one file. It is likely you already have one. If you get
-linker errors, you should install a C compiler, which will typically include a
-linker. A C compiler is also useful because some common Rust packages depend on
-C code and will need a C compiler.
+Ayrıca bir _bağlayıcıya (linker)_ da ihtiyacınız olacak. Bağlayıcı, Rust'ın
+derlenmiş çıktıları tek bir dosyada birleştirmek için kullandığı programdır.
+Büyük ihtimalle sisteminizde zaten bir tane vardır. Bağlayıcı hataları
+alırsanız, genellikle bir bağlayıcıyla birlikte gelen bir C derleyicisi
+kurmalısınız. C derleyicisi başka bir açıdan da işe yarar: Yaygın bazı Rust
+paketleri C koduna dayanır ve bir C derleyicisine ihtiyaç duyar.
 
-On macOS, you can get a C compiler by running:
+macOS'ta bir C derleyicisini şu komutla edinebilirsiniz:
 
 ```console
 $ xcode-select --install
 ```
 
-Linux users should generally install GCC or Clang, according to their
-distribution’s documentation. For example, if you use Ubuntu, you can install
-the `build-essential` package.
+Linux kullanıcıları genellikle dağıtımlarının belgelerine göre GCC veya Clang
+kurmalıdır. Örneğin Ubuntu kullanıyorsanız `build-essential` paketini
+kurabilirsiniz.
 
-### Installing `rustup` on Windows
+<!-- Old headings. Do not remove or links may break. -->
+<a id="installing-rustup-on-windows"></a>
 
-On Windows, go to [https://www.rust-lang.org/tools/install][install]<!-- ignore
---> and follow the instructions for installing Rust. At some point in the
-installation, you’ll be prompted to install Visual Studio. This provides a
-linker and the native libraries needed to compile programs. If you need more
-help with this step, see
+### Windows'ta `rustup` Kurulumu
+
+Windows'ta [https://www.rust-lang.org/tools/install][install]<!-- ignore
+--> adresine gidin ve Rust kurulum talimatlarını izleyin. Kurulumun bir
+aşamasında sizden Visual Studio'yu kurmanız istenecek. Visual Studio, programları
+derlemek için gereken bağlayıcıyı ve yerel kütüphaneleri sağlar. Bu adımda daha
+fazla yardıma ihtiyacınız olursa
 [https://rust-lang.github.io/rustup/installation/windows-msvc.html][msvc]<!--
-ignore -->.
+ignore --> sayfasına bakın.
 
-The rest of this book uses commands that work in both _cmd.exe_ and PowerShell.
-If there are specific differences, we’ll explain which to use.
+Kitabın geri kalanında hem _cmd.exe_'de hem de PowerShell'de çalışan komutlar
+kullanılıyor. Aralarında bir fark olduğunda hangisini kullanmanız gerektiğini
+açıklayacağız.
 
-### Troubleshooting
+<!-- Old headings. Do not remove or links may break. -->
+<a id="troubleshooting"></a>
 
-To check whether you have Rust installed correctly, open a shell and enter this
-line:
+### Sorun Giderme
+
+Rust'ın doğru kurulup kurulmadığını kontrol etmek için bir kabuk (shell) açın ve
+şu satırı girin:
 
 ```console
 $ rustc --version
 ```
 
-You should see the version number, commit hash, and commit date for the latest
-stable version that has been released, in the following format:
+Yayımlanmış en son kararlı sürümün sürüm numarasını, commit hash'ini ve commit
+tarihini şu biçimde görmelisiniz:
 
 ```text
 rustc x.y.z (abcabcabc yyyy-mm-dd)
 ```
 
-If you see this information, you have installed Rust successfully! If you don’t
-see this information, check that Rust is in your `%PATH%` system variable as
-follows.
+Bu bilgiyi görüyorsanız Rust'ı başarıyla kurdunuz demektir! Göremiyorsanız,
+Rust'ın `%PATH%` sistem değişkeninde olup olmadığını aşağıdaki gibi kontrol
+edin.
 
-In Windows CMD, use:
+Windows CMD'de şunu kullanın:
 
 ```console
 > echo %PATH%
 ```
 
-In PowerShell, use:
+PowerShell'de şunu kullanın:
 
 ```powershell
 > echo $env:Path
 ```
 
-In Linux and macOS, use:
+Linux ve macOS'ta şunu kullanın:
 
 ```console
 $ echo $PATH
 ```
 
-If that’s all correct and Rust still isn’t working, there are a number of
-places you can get help. Find out how to get in touch with other Rustaceans (a
-silly nickname we call ourselves) on [the community page][community].
+Her şey doğru görünüyor ama Rust hâlâ çalışmıyorsa yardım alabileceğiniz pek
+çok yer var. Diğer Rustacean'larla (kendimize taktığımız şirin bir lakap)
+nasıl iletişime geçebileceğinizi [topluluk sayfasında][community]
+bulabilirsiniz.
 
-### Updating and Uninstalling
+<!-- Old headings. Do not remove or links may break. -->
+<a id="updating-and-uninstalling"></a>
 
-Once Rust is installed via `rustup`, updating to a newly released version is
-easy. From your shell, run the following update script:
+### Güncelleme ve Kaldırma
+
+Rust'ı `rustup` ile kurduktan sonra yeni çıkan bir sürüme geçmek çok kolay.
+Kabuğunuzda şu güncelleme betiğini çalıştırın:
 
 ```console
 $ rustup update
 ```
 
-To uninstall Rust and `rustup`, run the following uninstall script from your
-shell:
+Rust'ı ve `rustup`'ı kaldırmak için kabuğunuzda şu kaldırma betiğini
+çalıştırın:
 
 ```console
 $ rustup self uninstall
@@ -128,35 +149,40 @@ $ rustup self uninstall
 
 <!-- Old headings. Do not remove or links may break. -->
 <a id="local-documentation"></a>
+<a id="reading-the-local-documentation"></a>
 
-### Reading the Local Documentation
+### Yerel Belgeleri Okumak
 
-The installation of Rust also includes a local copy of the documentation so
-that you can read it offline. Run `rustup doc` to open the local documentation
-in your browser.
+Rust kurulumu, belgelerin yerel bir kopyasını da içerir; böylece onları
+çevrimdışıyken de okuyabilirsiniz. Yerel belgeleri tarayıcınızda açmak için
+`rustup doc` komutunu çalıştırın.
 
-Any time a type or function is provided by the standard library and you’re not
-sure what it does or how to use it, use the application programming interface
-(API) documentation to find out!
+Standart kütüphanedeki bir tür veya fonksiyonun ne işe yaradığından ya da nasıl
+kullanıldığından emin olmadığınız her durumda, ne olduğunu öğrenmek için
+uygulama programlama arayüzü (API) belgelerine bakın!
 
 <!-- Old headings. Do not remove or links may break. -->
 <a id="text-editors-and-integrated-development-environments"></a>
+<a id="using-text-editors-and-ides"></a>
 
-### Using Text Editors and IDEs
+### Metin Düzenleyiciler ve IDE'ler
 
-This book makes no assumptions about what tools you use to author Rust code.
-Just about any text editor will get the job done! However, many text editors and
-integrated development environments (IDEs) have built-in support for Rust. You
-can always find a fairly current list of many editors and IDEs on [the tools
-page][tools] on the Rust website.
+Bu kitap, Rust kodu yazarken hangi araçları kullandığınız konusunda hiçbir
+varsayımda bulunmuyor. Hemen her metin düzenleyici işinizi görür! Yine de pek
+çok metin düzenleyici ve tümleşik geliştirme ortamı (IDE) Rust'ı yerleşik olarak
+destekler. Pek çok düzenleyici ve IDE'nin oldukça güncel bir listesini Rust web
+sitesindeki [araçlar sayfasında][tools] her zaman bulabilirsiniz.
 
-### Working Offline with This Book
+<!-- Old headings. Do not remove or links may break. -->
+<a id="working-offline-with-this-book"></a>
 
-In several examples, we will use Rust packages beyond the standard library. To
-work through those examples, you will either need to have an internet connection
-or to have downloaded those dependencies ahead of time. To download the
-dependencies ahead of time, you can run the following commands. (We’ll explain
-what `cargo` is and what each of these commands does in detail later.)
+### Bu Kitapla Çevrimdışı Çalışmak
+
+Bazı örneklerde standart kütüphanenin dışındaki Rust paketlerini kullanacağız.
+Bu örnekleri uygulamak için ya internet bağlantınız olmalı ya da bu bağımlılıkları
+önceden indirmiş olmalısınız. Bağımlılıkları önceden indirmek için aşağıdaki
+komutları çalıştırabilirsiniz. (`cargo`'nun ne olduğunu ve bu komutların her
+birinin ne yaptığını ileride ayrıntılı olarak açıklayacağız.)
 
 <!-- When updating the version of `rand` used, also update the version of
 `rand` used in these files so they all match:
@@ -172,11 +198,12 @@ $ cd get-dependencies
 $ cargo add rand@0.10.1 trpl@0.2.0
 ```
 
-This will cache the downloads for these packages so you will not need to
-download them later. Once you have run this command, you do not need to keep the
-`get-dependencies` folder. If you have run this command, you can use the
-`--offline` flag with all `cargo` commands in the rest of the book to use these
-cached versions instead of attempting to use the network.
+Bu komutlar, söz konusu paketleri önbelleğe indirir; böylece onları daha sonra
+indirmeniz gerekmez. Komutları bir kez çalıştırdıktan sonra
+`get-dependencies` klasörünü saklamanıza gerek yok. Bu komutları
+çalıştırdıysanız, kitabın geri kalanındaki tüm `cargo` komutlarıyla `--offline`
+seçeneğini kullanabilirsiniz; böylece Cargo ağa bağlanmaya çalışmak yerine
+önbellekteki sürümleri kullanır.
 
 [otherinstall]: https://forge.rust-lang.org/infra/other-installation-methods.html
 [install]: https://www.rust-lang.org/tools/install
