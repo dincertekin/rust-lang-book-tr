@@ -230,7 +230,7 @@ impl Listing {
 
         match self.file_name.as_ref() {
             Some(file_name) => format!(
-                "{figure}<span class=\"file-name\">Filename: {file_name}</span>\n",
+                "{figure}<span class=\"file-name\">Dosya adı: {file_name}</span>\n",
             ),
             None => figure,
         }
@@ -244,7 +244,7 @@ impl Listing {
                     .map(|caption| format!(": {}", caption))
                     .unwrap_or_default();
                 let listing_a_tag = format!(
-                    "<a href=\"#listing-{number}\">Listing {number}</a>"
+                    "<a href=\"#listing-{number}\">Liste {number}</a>"
                 );
                 format!(
                     r#"<figcaption>{listing_a_tag}{caption_text}</figcaption>
