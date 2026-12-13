@@ -13,19 +13,30 @@ dokunulmaz.
 - `mdbook build` komutu çıktıyı `dist/rust-lang-book/` altına yazar
   (`book.toml` → `build-dir`). mdbook-trpl önişlemcileri `cargo run` ile
   kendiliğinden derlenir.
-- `python3 scripts/check-links.py` derlenmiş kitapta kırık iç linkleri ve
-  `#anchor`'ları bulur. mdbook bunlar için **uyarı vermez**.
+- `python3 scripts/postprocess.py` derlemeden sonra çalışır: henüz
+  çevrilmemiş sayfalara giden linkleri doc.rust-lang.org'daki İngilizce
+  orijinale yönlendirir; canonical, description, Open Graph ve hreflang
+  etiketlerini ekler, `sitemap.xml` üretir.
+- `python3 scripts/check-links.py` (postprocess'ten **sonra**) kırık iç
+  linkleri ve `#anchor`'ları bulur. mdbook bunlar için **uyarı vermez**.
 - Yerel önizleme için `npx wrangler@4 dev` komutunu kullanın, sonra
   <http://localhost:8787/rust-lang-book/> adresini açın. `mdbook serve`
   komutu alt yolu (`site-url`) taklit etmez.
-- `python3 scripts/seo.py` canonical, description, Open Graph ve hreflang
-  etiketlerini ekler, `sitemap.xml` üretir. Yalnızca `translated.txt`'deki
-  sayfalar indekslenir; diğerleri `noindex` alır.
 - Yayın: `main`'e push edildiğinde `.github/workflows/deploy.yml` kitabı
-  derler, linkleri kontrol eder, SEO scriptini çalıştırır ve `wrangler deploy`
-  ile yayınlar. Siteyi kaldırma adımları README'nin "Siteden kaldırma"
-  bölümünde; bu adımları bozacak bir değişiklik yapmayın (ör. ana siteye
-  bağımlılık eklemek).
+  derler, postprocess ve link kontrolünü çalıştırır, `wrangler deploy` ile
+  yayınlar. Site tek bir Worker ve tek bir route'tan ibaret kalmalı; ana
+  siteye bağımlılık eklemeyin, böylece kolayca kaldırılabilir.
+- Yayın altyapısının ayrıntılarını (hesap, token, kaldırma adımları) README'ye
+  ya da herkese açık başka bir dosyaya yazmayın.
+
+## Hangi sayfalar yayında?
+
+- **Yalnızca `src/SUMMARY.md`'de listelenen sayfalar derlenir ve sitede
+  görünür.** Çevrilmemiş bölümler SUMMARY'ye eklenmez; dosyaları `src/`
+  altında çevrilmeyi bekler.
+- Kitabın tam içindekiler listesi: `git show c9769034:src/SUMMARY.md`.
+- `listings/`, `packages/trpl`, `packages/mdbook-trpl`, `theme/` ve
+  `ferris.*` derleme için gereklidir; silmeyin.
 
 ## Git
 
@@ -78,8 +89,7 @@ bloğa yeni bir `<a id>` satırı olarak ekleyin.
 - Çevrilen bölüm içindeki linkler yeni Türkçe id'yi kullanabilir. Diğer
   bölümlerdeki linkler İngilizce id ile çalışmaya devam eder. Emin olmadığınız
   durumda id'yi derlenmiş HTML'den kontrol edin.
-- Bölümü çevirdikten sonra `src/SUMMARY.md` içindeki başlıklarını da çevirin.
-  Dosya adları (`ch03-01-....md`) **değişmez**.
+- Dosya adları (`ch03-01-....md`) **değişmez**.
 
 ### Linkler
 
@@ -105,9 +115,9 @@ bloğa yeni bir `<a id>` satırı olarak ekleyin.
 
 ### Her bölümden sonra
 
-1. Çevrilen sayfaları `translated.txt` dosyasına ekleyin. Böylece arama
-   motorlarına açılırlar.
-2. `mdbook build` hatasız tamamlanmalı.
+1. Bölümü, Türkçe başlıklarıyla `src/SUMMARY.md`'ye ekleyin (tam liste için
+   yukarıya bakın). Sayfa ancak o zaman sitede ve sitemap'te görünür.
+2. `mdbook build` ve `python3 scripts/postprocess.py` hatasız tamamlanmalı.
 3. `python3 scripts/check-links.py` **0 kırık link** raporlamalı.
 4. Değişen bölümdeki `<Listing>`, `{{#include}}` ve `<!-- ignore -->`
    sayısını çeviriden önceki halle karşılaştırın. Sayılar aynı olmalı:

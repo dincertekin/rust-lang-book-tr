@@ -61,12 +61,14 @@ jobs:
       - name: Build book
         run: mdbook build # çıktı: dist/rust-lang-book/
 
+      # Çevrilmemiş sayfa linklerini İngilizce orijinale yönlendir,
+      # SEO etiketlerini ve sitemap.xml'i ekle.
+      - name: Postprocess
+        run: python3 scripts/postprocess.py
+
       # Kırık iç link/anchor varsa yayınlamadan dur.
       - name: Check links
         run: python3 scripts/check-links.py
-
-      - name: Add SEO tags and sitemap
-        run: python3 scripts/seo.py
 
       - name: Deploy to Cloudflare Workers
         uses: cloudflare/wrangler-action@v4

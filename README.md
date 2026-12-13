@@ -19,9 +19,9 @@ kendiniz deneyebilirsiniz.
 
 ## Çevirinin Durumu
 
-Çeviri bölüm bölüm ilerliyor. Çevrilmiş sayfaların listesi
-[`translated.txt`](translated.txt) dosyasında. Henüz çevrilmemiş bölümler
-sitede İngilizce olarak duruyor ve arama motorlarına kapalı (`noindex`).
+Çeviri bölüm bölüm ilerliyor; sitede yalnızca çevrilmiş bölümler yer alıyor.
+Yeni bölümler, YouTube dersleriyle birlikte çevrilip ekleniyor. Metinde henüz
+çevrilmemiş bir bölüme verilen linkler İngilizce orijinali açar.
 
 Türkçeye daha önce çeviri yapan bir topluluk çalışması da var:
 [RustDili/rust-book-tr][rustdili].
@@ -37,14 +37,14 @@ Gerekenler:
   cargo install mdbook --locked --version 0.5.1
   ```
 
-- Python 3 (link kontrolü ve SEO scriptleri için)
+- Python 3 (derleme sonrası scriptler için)
 
 Derleme:
 
 ```bash
 mdbook build                     # çıktı: dist/rust-lang-book/
+python3 scripts/postprocess.py   # çevrilmemiş sayfa linkleri, SEO etiketleri, sitemap
 python3 scripts/check-links.py   # kırık iç link ve #anchor kontrolü
-python3 scripts/seo.py           # canonical, meta etiketleri, sitemap.xml
 ```
 
 Kitaba özgü önişlemciler (`packages/mdbook-trpl`) ilk derlemede `cargo`
@@ -72,52 +72,13 @@ karşılanır. Başlamadan önce:
 
 Bir bölümün çevirisi bitince:
 
-- `src/SUMMARY.md` içindeki başlıklarını çevirin,
-- sayfalarını `translated.txt`'ye ekleyin,
-- `mdbook build` ve `python3 scripts/check-links.py` hatasız çalışmalı,
+- Türkçe başlıklarıyla `src/SUMMARY.md`'ye ekleyin (yalnızca orada listelenen
+  sayfalar sitede yayınlanır),
+- yukarıdaki derleme komutları hatasız çalışmalı ve kırık link olmamalı,
 - pull request açın.
 
 Kitabın İngilizce içeriğindeki hatalar için upstream'e, yani
 [rust-lang/book][upstream] reposuna başvurun.
-
-## Yayın
-
-`main` dalına yapılan her push'ta
-[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) kitabı derler,
-linkleri kontrol eder ve [`wrangler.jsonc`](wrangler.jsonc) ile Cloudflare
-Workers'a (`rust-lang-book` Worker'ı, `dincertekin.com/rust-lang-book*`
-route'u) yayınlar. Gereken GitHub secret'ları `CLOUDFLARE_API_TOKEN` ve
-`CLOUDFLARE_ACCOUNT_ID`.
-
-Bu Worker yalnızca `/rust-lang-book` yolunu alır. Ana site (dincertekin.com)
-ayrı bir projedir ve bu repo ona dokunmaz.
-
-### Siteden kaldırma
-
-Kitabı yayından kaldırmak, ana siteyi etkilemeden birkaç adımda yapılır:
-
-1. **Otomatik yayını durdur.** Bir sonraki push siteyi yeniden yayınlamasın
-   diye GitHub'da Actions → Deploy → "Disable workflow" seç ya da repoyu
-   arşivle/sil.
-2. **Worker'ı sil.** Repo klasöründe şu komutu çalıştır (Worker adını
-   `wrangler.jsonc`'den okur):
-
-   ```bash
-   npx wrangler@4 delete
-   ```
-
-   Bunun yerine Dashboard → Workers & Pages → `rust-lang-book` → Settings →
-   Delete yolunu da kullanabilirsin.
-3. **Route'u kontrol et.** Dashboard → dincertekin.com → Workers Routes
-   sayfasında `dincertekin.com/rust-lang-book*` kaldıysa sil. Bundan sonra
-   bu yol ana siteye düşer (ana sitenin 404 sayfası).
-4. **Token'ı sil.** API token yalnızca bu repo için oluşturulduysa My Profile
-   → API Tokens sayfasından sil.
-5. **Arama motorları.** Sitemap'i ana sitenin `robots.txt`'sine veya Google
-   Search Console'a eklediysen oradan kaldır. Sayfalar 404 döndüğü için
-   zamanla indeksten düşer; hızlandırmak istersen Search Console → Removals
-   bölümünden `https://dincertekin.com/rust-lang-book/` önekiyle kaldırma
-   isteği gönder.
 
 ## Lisans
 

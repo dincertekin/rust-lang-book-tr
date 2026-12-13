@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
-"""`mdbook build` çıktısına SEO etiketleri ekler ve sitemap.xml üretir.
+"""`mdbook build` çıktısını yayına hazırlar.
 
-- Çevrilmiş sayfalara (translated.txt) canonical, sayfaya özel description,
-  Open Graph/Twitter etiketleri ve İngilizce orijinale hreflang eklenir;
-  bu sayfalar sitemap.xml'e girer.
-- Henüz çevrilmemiş (İngilizce) sayfalar `noindex, follow` alır: bunlar
-  doc.rust-lang.org'daki orijinalin kopyasıdır ve indekslenmemeleri gerekir.
-- 404 ve yönlendirme sayfaları indekslenmez.
+1. Henüz çevrilmemiş (SUMMARY.md'de olmadığı için derlenmeyen) bir sayfaya
+   giden linkleri doc.rust-lang.org'daki İngilizce orijinale yönlendirir.
+2. Sayfalara canonical, sayfaya özel description, Open Graph/Twitter ve
+   İngilizce orijinale hreflang etiketleri ekler; ana sayfaya JSON-LD ekler.
+3. sitemap.xml üretir. 404 sayfası indekslenmez.
 
-Kullanım:  mdbook build && python3 scripts/seo.py
+Kullanım:  mdbook build && python3 scripts/postprocess.py
 """
 
 import html
@@ -27,9 +26,18 @@ HOME_TITLE = "Rust Programlama Dili: Türkçe Rust Kitabı"
 SKIP = {"print.html", "toc.html"}
 
 
-def read_list(path):
-    lines = path.read_text(encoding="utf-8").splitlines()
-    return {l.strip() for l in lines if l.strip() and not l.startswith("#")}
+LOCAL_HTML = re.compile(r'href="([A-Za-z0-9_.-]+\.html)(#[^"]*)?"')
+
+
+def link_untranslated(doc, built):
+    """Derlenmemiş sayfalara giden linkleri İngilizce orijinale çevirir."""
+    def repl(m):
+        page, frag = m.group(1), m.group(2) or ""
+        if page in built or not (REPO / "src" / page.replace(".html", ".md")).exists():
+            return m.group(0)
+        return (f'href="{UPSTREAM}{page}{frag}" '
+                'title="Bu bölüm henüz çevrilmedi; İngilizce orijinali açılır"')
+    return LOCAL_HTML.sub(repl, doc)
 
 
 def book_description():
@@ -99,26 +107,22 @@ def main():
     if not OUT.is_dir():
         sys.exit(f"{OUT} yok; önce `mdbook build` çalıştırın.")
 
-    translated = {p.removesuffix(".md") + ".html"
-                  for p in read_list(REPO / "translated.txt")}
+    built = {f.name for f in OUT.glob("*.html")}
     home = first_chapter().removesuffix(".md") + ".html"
-    translated.add("index.html")  # ilk bölümün kopyası
     default_desc = book_description()
 
     sitemap = []
     for f in sorted(OUT.glob("*.html")):
         name = f.name
+        doc = link_untranslated(f.read_text(encoding="utf-8"), built)
         if name in SKIP:
+            f.write_text(doc, encoding="utf-8")
             continue
-        doc = f.read_text(encoding="utf-8")
-        if "<title>Redirecting...</title>" in doc:
-            continue  # book.toml [output.html.redirect] sayfaları
 
         head = []
         if name == "404.html":
             doc = doc.replace("<title>Page not found - ",
                               "<title>Sayfa bulunamadı - ", 1)
-        if name == "404.html" or name not in translated:
             head.append(tag("meta", name="robots", content="noindex, follow"))
         else:
             url = page_url(name, home)
@@ -184,8 +188,7 @@ def main():
     xml += [f"  <url><loc>{html.escape(u)}</loc></url>" for u in sitemap]
     xml.append("</urlset>")
     (OUT / "sitemap.xml").write_text("\n".join(xml) + "\n", encoding="utf-8")
-    print(f"{len(sitemap)} sayfa sitemap.xml'e eklendi; "
-          f"diğer sayfalar noindex.")
+    print(f"{len(sitemap)} sayfa sitemap.xml'e eklendi.")
 
 
 if __name__ == "__main__":

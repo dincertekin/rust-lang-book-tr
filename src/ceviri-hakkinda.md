@@ -16,8 +16,9 @@ tarafından yayımlanıyor.
 
 ## Çevirinin Durumu
 
-Çeviri bölüm bölüm ilerliyor. Henüz çevrilmemiş bölümler İngilizce olarak
-yer alıyor. Çeviri, kitabın İngilizce kaynağını izleyen bir
+Çeviri bölüm bölüm ilerliyor ve yeni bölümler çevrildikçe buraya ekleniyor.
+Metinde henüz çevrilmemiş bir bölüme verilen linkler, kitabın İngilizce
+orijinalini açar. Çeviri, kitabın İngilizce kaynağını izleyen bir
 [fork][fork] üzerinde yapılıyor; hata bildirimleri ve öneriler için orada bir
 issue açabilirsiniz.
 
