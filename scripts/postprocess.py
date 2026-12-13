@@ -6,7 +6,9 @@
 2. Sayfalara canonical, sayfaya özel description, Open Graph/Twitter ve
    İngilizce orijinale hreflang etiketleri ekler; ana sayfaya JSON-LD ekler.
 3. sitemap.xml üretir. 404 sayfası indekslenmez.
-4. Kenar çubuğunda aktif sayfanın işaretlenmesini düzeltir: Cloudflare
+4. mdbook arayüzündeki İngilizce metinleri (klavye kısayolları, arama,
+   temalar, gezinme ve kod düğmeleri) Türkçeye çevirir (UI_TR).
+5. Kenar çubuğunda aktif sayfanın işaretlenmesini düzeltir: Cloudflare
    `x.html` adresini `x`'e yönlendirdiği için mdbook'un birebir URL
    karşılaştırması hiç eşleşmiyordu.
 
@@ -31,6 +33,86 @@ SKIP = {"print.html", "toc.html"}
 
 
 LOCAL_HTML = re.compile(r'href="([A-Za-z0-9_.-]+\.html)(#[^"]*)?"')
+
+
+# mdbook 0.5.1 arayüz metinleri: (dosya kalıbı, İngilizce, Türkçe).
+# Her satır en az bir dosyada bulunmalı; bulunmazsa (ör. mdbook güncellendi)
+# script hata verir.
+UI_TR = [
+    # Klavye kısayolları penceresi
+    ("*.html", '<h2 class="mdbook-help-title">Keyboard shortcuts</h2>',
+     '<h2 class="mdbook-help-title">Klavye kısayolları</h2>'),
+    ("*.html", "<p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>",
+     "<p>Bölümler arasında gezinmek için <kbd>←</kbd> veya <kbd>→</kbd> tuşuna basın</p>"),
+    ("*.html", "<p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>",
+     "<p>Kitapta arama yapmak için <kbd>S</kbd> veya <kbd>/</kbd> tuşuna basın</p>"),
+    ("*.html", "<p>Press <kbd>?</kbd> to show this help</p>",
+     "<p>Bu yardımı göstermek için <kbd>?</kbd> tuşuna basın</p>"),
+    ("*.html", "<p>Press <kbd>Esc</kbd> to hide this help</p>",
+     "<p>Bu yardımı gizlemek için <kbd>Esc</kbd> tuşuna basın</p>"),
+    # Üst çubuk ve kenar çubuğu
+    ("*.html", 'aria-label="Table of contents"', 'aria-label="İçindekiler"'),
+    ("*.html", 'title="Toggle Table of Contents" aria-label="Toggle Table of Contents"',
+     'title="İçindekileri aç/kapat" aria-label="İçindekileri aç/kapat"'),
+    ("*.html", 'title="Change theme" aria-label="Change theme"',
+     'title="Temayı değiştir" aria-label="Temayı değiştir"'),
+    ("*.html", 'aria-label="Themes"', 'aria-label="Temalar"'),
+    ("*.html", 'id="mdbook-theme-default_theme">Auto<', 'id="mdbook-theme-default_theme">Otomatik<'),
+    ("*.html", 'id="mdbook-theme-light">Light<', 'id="mdbook-theme-light">Açık<'),
+    ("*.html", 'id="mdbook-theme-coal">Coal<', 'id="mdbook-theme-coal">Kömür<'),
+    ("*.html", 'id="mdbook-theme-navy">Navy<', 'id="mdbook-theme-navy">Lacivert<'),
+    ("*.html", 'title="Search (`/`)" aria-label="Toggle Searchbar"',
+     'title="Ara (`/`)" aria-label="Arama çubuğunu aç/kapat"'),
+    ("*.html", 'title="Print this book" aria-label="Print this book"',
+     'title="Kitabı yazdır" aria-label="Kitabı yazdır"'),
+    ("*.html", 'title="Git repository" aria-label="Git repository"',
+     'title="Git deposu" aria-label="Git deposu"'),
+    ("*.html", 'placeholder="Search this book ..."', 'placeholder="Kitapta ara..."'),
+    # Önceki / sonraki bölüm
+    ("*.html", 'aria-label="Page navigation"', 'aria-label="Sayfa gezintisi"'),
+    ("*.html", 'title="Previous chapter" aria-label="Previous chapter"',
+     'title="Önceki bölüm" aria-label="Önceki bölüm"'),
+    ("*.html", 'title="Next chapter" aria-label="Next chapter"',
+     'title="Sonraki bölüm" aria-label="Sonraki bölüm"'),
+    # Arama sonuçları
+    ("searcher-*.js", r"return count + ' search result for \'' + searchterm + '\':';",
+     r"return '\'' + searchterm + '\' için ' + count + ' sonuç bulundu:';"),
+    ("searcher-*.js", r"return count + ' search results for \'' + searchterm + '\':';",
+     r"return '\'' + searchterm + '\' için ' + count + ' sonuç bulundu:';"),
+    ("searcher-*.js", r"return 'No search results for \'' + searchterm + '\'.';",
+     r"return '\'' + searchterm + '\' için sonuç bulunamadı.';"),
+    ("searcher-*.js", 'aria-label="Search Result Teaser"', 'aria-label="Arama sonucu özeti"'),
+    # Kod bloğu düğmeleri
+    ("book-*.js", "Show hidden lines", "Gizli satırları göster"),
+    ("book-*.js", "'Hide lines'", "'Satırları gizle'"),
+    ("book-*.js", "'Copy to clipboard'", "'Panoya kopyala'"),
+    ("book-*.js", "'Run this code'", "'Bu kodu çalıştır'"),
+    ("book-*.js", "'Undo changes'", "'Değişiklikleri geri al'"),
+    ("book-*.js", "'No output'", "'Çıktı yok'"),
+    ("book-*.js", "'Running...'", "'Çalışıyor...'"),
+    ("book-*.js", "'Playground Communication: '", "'Playground ile iletişim hatası: '"),
+    ("book-*.js", "'Copied!'", "'Kopyalandı!'"),
+    ("book-*.js", "'Clipboard error!'", "'Kopyalanamadı!'"),
+]
+
+
+def translate_ui():
+    """mdbook'un İngilizce arayüz metinlerini Türkçeye çevirir."""
+    missing = []
+    for pattern, en, tr in UI_TR:
+        found = False
+        for f in OUT.glob(pattern):
+            text = f.read_text(encoding="utf-8")
+            if en in text:
+                f.write_text(text.replace(en, tr), encoding="utf-8")
+                found = True
+            elif tr in text:
+                found = True  # daha önce çevrilmiş
+        if not found:
+            missing.append(f"{pattern}: {en}")
+    if missing:
+        sys.exit("Arayüz metni bulunamadı (mdbook sürümü değişmiş olabilir; "
+                 "UI_TR'yi güncelleyin):\n  " + "\n  ".join(missing))
 
 
 TOC_OLD = "if (link.href === current_page"
@@ -131,6 +213,7 @@ def main():
         sys.exit(f"{OUT} yok; önce `mdbook build` çalıştırın.")
 
     patch_toc_js()
+    translate_ui()
     built = {f.name for f in OUT.glob("*.html")}
     home = first_chapter().removesuffix(".md") + ".html"
     default_desc = book_description()

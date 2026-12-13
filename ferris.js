@@ -8,15 +8,15 @@
 const FERRIS_TYPES = [
   {
     attr: "does_not_compile",
-    title: "This code does not compile!",
+    title: "Bu kod derlenmez!",
   },
   {
     attr: "panics",
-    title: "This code panics!",
+    title: "Bu kod panic ile sonlanır!",
   },
   {
     attr: "not_desired_behavior",
-    title: "This code does not produce the desired behavior.",
+    title: "Bu kod istenen davranışı göstermez.",
   },
 ];
 

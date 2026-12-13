@@ -17,6 +17,11 @@ dokunulmaz.
   çevrilmemiş sayfalara giden linkleri doc.rust-lang.org'daki İngilizce
   orijinale yönlendirir; canonical, description, Open Graph ve hreflang
   etiketlerini ekler, `sitemap.xml` üretir.
+- Site arayüzündeki metinler de Türkçedir. mdbook'un kendi metinleri
+  (klavye kısayolları, arama, temalar, kod düğmeleri) `postprocess.py`
+  içindeki `UI_TR` tablosuyla çevrilir. mdBook sürümü yükseltilirse script
+  bulamadığı metinleri listeler; tabloyu güncelleyin. Ferris uyarıları
+  `ferris.js` içinde.
 - `python3 scripts/check-links.py` (postprocess'ten **sonra**) kırık iç
   linkleri ve `#anchor`'ları bulur. mdbook bunlar için **uyarı vermez**.
 - Yerel önizleme için `npx wrangler@4 dev` komutunu kullanın, sonra
@@ -60,6 +65,9 @@ dokunulmaz.
   kalır.
 - `<!-- Old headings. Do not remove or links may break. -->` ile altındaki
   `<a id="..."></a>` satırları **silinmez**.
+- Not blokları `> Note:` yerine `> Not:` ile başlar; mdbook-trpl ikisini de
+  not kutusu olarak gösterir. Başka bir kelime (ör. "Dikkat:") kullanmayın,
+  yoksa düz alıntı olarak görünür.
 - Satır içi kod (`` `Vec<T>` ``), dosya adları, komutlar, crate adları ve
   URL'ler çevrilmez.
 - `LICENSE-*` ve `COPYRIGHT` dosyaları silinmez ve değiştirilmez.

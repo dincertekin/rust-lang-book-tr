@@ -25,6 +25,7 @@ alırken kesme işareti kullanılır: _crate'in_, _trait'ler_.
 | listing          | liste           | "Listing 1-1" → "Liste 1-1"          |
 | macro            | makro           |                                      |
 | ownership        | sahiplik        |                                      |
+| panic            | panic           | çevrilmez; "panic ile sonlanmak"     |
 | package          | paket           |                                      |
 | package manager  | paket yöneticisi |                                      |
 | reference        | referans        |                                      |
