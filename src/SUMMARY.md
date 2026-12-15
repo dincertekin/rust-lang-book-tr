@@ -13,3 +13,5 @@ Türkçe başlıklarla buraya ekleyin.
   - [Kurulum](ch01-01-installation.md)
   - [Merhaba, Dünya!](ch01-02-hello-world.md)
   - [Merhaba, Cargo!](ch01-03-hello-cargo.md)
+
+- [Tahmin Oyunu Programlamak](ch02-00-guessing-game-tutorial.md)
